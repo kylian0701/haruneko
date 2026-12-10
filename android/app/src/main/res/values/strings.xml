@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HaruNeko</string>
+    <string name="title_activity_main">HaruNeko</string>
+    <string name="package_name">com.haruneko.app</string>
+    <string name="custom_url_scheme">com.haruneko.app</string>
+</resources>

@@ -12,6 +12,9 @@
         "docs"
     ],
     "devDependencies": {
+        "@capacitor/android": "^9.1.1",
+        "@capacitor/cli": "^9.1.1",
+        "@capacitor/core": "^9.1.1",
         "@stylistic/eslint-plugin": "6.0.1",
         "@types/chrome": "0.3.10",
         "@types/nw.js": "0.115.0",
@@ -29,6 +32,9 @@
         "test": "npm run test --workspaces",
         "test:e2e": "npm run build --workspaces && vitest run --config=test/vitest.e2e.js",
         "test:websites": "npm run build --workspaces && vitest run --config=test/vitest.websites.js",
+        "build:web": "npm run build --workspace=web",
+        "android:sync": "npm run build:web && if [ ! -d android ]; then npx cap add android; fi && npx cap sync android",
+        "android:build": "npm run android:sync && cd android && chmod +x gradlew && ./gradlew assembleDebug",
         "npm:clean-install": "npm update --package-lock-only && npm clean-install --quiet",
         "postinstall": "npm --workspace=app/electron exec electron -- --no-sandbox --version"
     },
